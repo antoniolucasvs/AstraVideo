@@ -11,7 +11,8 @@ namespace Communication.Desktop.ViewModels;
 
 public sealed partial class HomeViewModel(SessionService session, NavigationService navigation, ApiClient api, bool isDevelopment = false) : ViewModelBase
 {
-    public CallsViewModel Calls { get; } = new();
+    private CallsViewModel? calls;
+    public CallsViewModel Calls => calls ??= new(() => navigation.NavigateTo(new RoomViewModel(this, navigation)));
     public FriendsViewModel Friends { get; } = new(isDevelopment);
     public string DisplayName => isDevelopment ? "Perfil Dev" : session.Current?.User.DisplayName ?? "Usuário";
     public string Initials => string.Concat(DisplayName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => char.ToUpperInvariant(part[0])));
@@ -53,5 +54,6 @@ public sealed partial class HomeViewModel(SessionService session, NavigationServ
         catch (TaskCanceledException) { Message = "O servidor demorou para responder. Tente novamente."; }
     }
 }
+
 
 

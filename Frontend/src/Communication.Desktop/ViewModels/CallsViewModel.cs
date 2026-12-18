@@ -1,15 +1,16 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace Communication.Desktop.ViewModels;
 
-public sealed partial class CallsViewModel : ViewModelBase
+public sealed partial class CallsViewModel(Action? createRoom = null) : ViewModelBase
 {
     [ObservableProperty] private string callCode = "";
     [ObservableProperty] private string message = "";
 
     [RelayCommand]
-    private void CreateCall() => Message = "A criação de chamadas estará disponível em breve.";
+    private void CreateCall() => createRoom?.Invoke();
 
     [RelayCommand]
     private void JoinCall()
@@ -19,3 +20,4 @@ public sealed partial class CallsViewModel : ViewModelBase
             : "A entrada em chamadas estará disponível em breve.";
     }
 }
+

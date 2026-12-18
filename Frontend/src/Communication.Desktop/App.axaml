@@ -2,6 +2,7 @@
              xmlns:vm="using:Communication.Desktop.ViewModels" xmlns:views="using:Communication.Desktop.Views"
              x:Class="Communication.Desktop.App" RequestedThemeVariant="Default">
     <Application.DataTemplates>
+        <DataTemplate DataType="vm:RoomViewModel"><views:RoomView /></DataTemplate>
         <DataTemplate DataType="vm:HomeViewModel"><views:HomeView /></DataTemplate>
         <DataTemplate DataType="vm:AuthViewModel"><views:AuthView /></DataTemplate>
         <DataTemplate DataType="vm:WelcomeViewModel"><views:WelcomeView /></DataTemplate>
@@ -12,5 +13,6 @@
         <StyleInclude Source="/Styles/AppStyles.axaml" />
     </Application.Styles>
 </Application>
+
 
 
