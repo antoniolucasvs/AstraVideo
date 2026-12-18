@@ -1,0 +1,22 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Communication.Desktop.ViewModels" x:DataType="vm:CallsViewModel"
+             x:Class="Communication.Desktop.Views.CallsView">
+    <StackPanel Spacing="24" MaxWidth="380" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+        <StackPanel Spacing="8">
+            <TextBlock Text="Vamos conversar?" Classes="heading" TextWrapping="Wrap" />
+            <TextBlock Text="Crie um espaço para reunir seus amigos." Classes="muted" TextWrapping="Wrap" />
+        </StackPanel>
+        <Button Content="Criar chamada" Command="{Binding CreateCallCommand}" Classes="auth-submit" />
+        <Grid ColumnDefinitions="*,Auto,*" Margin="0,8">
+            <Border Height="1" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="ou entre por um código" Margin="12,0" Classes="muted" FontSize="12" />
+            <Border Grid.Column="2" Height="1" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" VerticalAlignment="Center" />
+        </Grid>
+        <StackPanel Spacing="8">
+            <Label Content="Código da chamada" Target="{Binding #CallCode}" Classes="auth-label" />
+            <TextBox x:Name="CallCode" Text="{Binding CallCode, Mode=TwoWay}" PlaceholderText="Digite ou cole o código" Classes="auth-input" />
+        </StackPanel>
+        <Button Content="Entrar na chamada" Command="{Binding JoinCallCommand}" Classes="auth-submit" />
+        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Classes="muted" />
+    </StackPanel>
+</UserControl>

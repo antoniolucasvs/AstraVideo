@@ -1,5 +1,5 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:Communication.Desktop.ViewModels" x:DataType="vm:HomeViewModel"
+             xmlns:views="using:Communication.Desktop.Views" xmlns:vm="using:Communication.Desktop.ViewModels" x:DataType="vm:HomeViewModel"
              x:Class="Communication.Desktop.Views.HomeView">
     <Grid RowDefinitions="Auto,*">
         <Border Padding="24,16" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
@@ -18,6 +18,16 @@
                 </StackPanel>
             </Grid>
         </Border>
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" IsVisible="{Binding !IsPanelOpen}">
+            <Grid x:Name="Dashboard" ColumnDefinitions="*,*" Margin="32" MaxWidth="1100" HorizontalAlignment="Stretch">
+                <Border x:Name="CallsPanel" Padding="16,24,40,24">
+                    <views:CallsView DataContext="{Binding Calls}" />
+                </Border>
+                <Border x:Name="FriendsPanel" Grid.Column="1" Padding="40,24,16,24" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                    <views:FriendsView DataContext="{Binding Friends}" />
+                </Border>
+            </Grid>
+        </ScrollViewer>
         <Border Grid.Row="1" IsVisible="{Binding IsPanelOpen}" Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
                 BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" CornerRadius="12"
                 Padding="24" Margin="24" MaxWidth="420" HorizontalAlignment="Stretch" VerticalAlignment="Center">
@@ -33,3 +43,4 @@
         </Border>
     </Grid>
 </UserControl>
+

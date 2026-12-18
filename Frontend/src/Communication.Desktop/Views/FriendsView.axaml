@@ -1,0 +1,33 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Communication.Desktop.ViewModels" x:DataType="vm:FriendsViewModel"
+             x:Class="Communication.Desktop.Views.FriendsView">
+    <StackPanel Spacing="24">
+        <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Amigos" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="1" Text="{Binding Summary}" Classes="muted" VerticalAlignment="Center" />
+        </Grid>
+        <TextBlock Text="Prévia da lista de amigos" IsVisible="{Binding IsPreview}" Classes="muted" FontSize="12" />
+        <ItemsControl ItemsSource="{Binding Friends}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:FriendViewModel">
+                    <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,24">
+                        <Border Width="40" Height="40" CornerRadius="20" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                            <TextBlock Text="{Binding Initials}" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Ellipse Width="7" Height="7" Fill="{Binding StatusColor}" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Status}" Classes="muted" FontSize="12" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel IsVisible="{Binding IsEmpty}" Spacing="8" Margin="0,24">
+            <TextBlock Text="Seus amigos aparecerão aqui." TextWrapping="Wrap" />
+            <TextBlock Text="Use o ícone no topo para adicionar um amigo." Classes="muted" TextWrapping="Wrap" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>
