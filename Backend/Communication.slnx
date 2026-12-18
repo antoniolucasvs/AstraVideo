@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Communication.Contracts/Communication.Contracts.csproj" />
+    <Project Path="src/Communication.Server/Communication.Server.csproj" />
+  </Folder>
+</Solution>
