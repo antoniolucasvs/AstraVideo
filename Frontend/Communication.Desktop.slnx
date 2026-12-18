@@ -2,5 +2,8 @@
   <Folder Name="/src/">
     <Project Path="src/Communication.Desktop/Communication.Desktop.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Communication.Desktop.Tests/Communication.Desktop.Tests.csproj" />
+  </Folder>
   <Project Path="../Backend/src/Communication.Contracts/Communication.Contracts.csproj" />
 </Solution>

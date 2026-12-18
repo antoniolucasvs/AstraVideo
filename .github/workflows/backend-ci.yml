@@ -114,3 +114,7 @@ jobs:
 
       - name: Build desktop and AXAML
         run: dotnet build Frontend/Communication.Desktop.slnx --configuration Release --no-restore -warnaserror
+
+      - name: Test desktop integration
+        run: dotnet test Frontend/Communication.Desktop.slnx --configuration Release --no-build --no-restore
+

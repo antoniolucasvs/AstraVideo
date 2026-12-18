@@ -10,7 +10,7 @@
                     <TextBlock Text="Astra" FontSize="36" FontWeight="SemiBold" HorizontalAlignment="Center" />
                     <TextBlock Text="Um espaço para estar perto." Classes="muted" HorizontalAlignment="Center" />
                 </StackPanel>
-                <TabControl Classes="auth-tabs" SelectedIndex="{Binding SelectedTab, Mode=TwoWay}">
+                <TabControl Classes="auth-tabs" SelectedIndex="{Binding SelectedTab, Mode=TwoWay}" IsEnabled="{Binding IsIdle}">
                     <TabControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" />
@@ -26,7 +26,7 @@
                                 <Label Content="Senha" Target="{Binding #LoginPassword}" Classes="auth-label" />
                                 <TextBox x:Name="LoginPassword" Text="{Binding LoginPassword, Mode=TwoWay}" PasswordChar="●" PlaceholderText="Sua senha" Classes="auth-input" />
                             </StackPanel>
-                            <Button Content="Entrar" Classes="auth-submit" IsEnabled="False" ToolTip.Tip="Disponível em breve" />
+                            <Button Content="Entrar" Classes="auth-submit" Command="{Binding LoginCommand}" />
                         </StackPanel>
                     </TabItem>
                     <TabItem Header="Criar conta">
@@ -43,12 +43,15 @@
                                 <Label Content="Senha" Target="{Binding #RegistrationPassword}" Classes="auth-label" />
                                 <TextBox x:Name="RegistrationPassword" Text="{Binding RegistrationPassword, Mode=TwoWay}" MaxLength="128" PasswordChar="●" PlaceholderText="Pelo menos 12 caracteres" Classes="auth-input" />
                             </StackPanel>
-                            <Button Content="Criar conta" Classes="auth-submit" IsEnabled="False" ToolTip.Tip="Disponível em breve" />
+                            <Button Content="Criar conta" Classes="auth-submit" Command="{Binding RegisterCommand}" />
                         </StackPanel>
                     </TabItem>
                 </TabControl>
+                <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Height="3" />
+                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" HorizontalAlignment="Center" />
             </StackPanel>
         </Border>
     </ScrollViewer>
 </UserControl>
+
 

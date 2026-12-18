@@ -33,6 +33,8 @@ public partial class App : Application
                 throw new InvalidOperationException("Configure Api:BaseUrl com uma URL HTTP ou HTTPS válida.");
             var collection = new ServiceCollection();
             collection.AddSingleton<NavigationService>();
+            collection.AddSingleton<SessionService>();
+            collection.AddTransient<AuthViewModel>();
             collection.AddSingleton<MainViewModel>();
             collection.AddHttpClient<ApiClient>(client =>
             {
@@ -46,3 +48,4 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 }
+
