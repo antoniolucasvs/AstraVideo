@@ -11,6 +11,11 @@
                     <TextBlock Text="Um espaço para estar perto." Classes="muted" HorizontalAlignment="Center" />
                 </StackPanel>
                 <TabControl Classes="auth-tabs" SelectedIndex="{Binding SelectedTab, Mode=TwoWay}">
+                    <TabControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" />
+                        </ItemsPanelTemplate>
+                    </TabControl.ItemsPanel>
                     <TabItem Header="Entrar">
                         <StackPanel Spacing="20" Margin="0,24,0,0">
                             <StackPanel Spacing="8">
