@@ -1,4 +1,6 @@
-﻿using System.Net.Http;
+﻿using System;
+using System.Linq;
+using System.Net.Http;
 using System.Threading.Tasks;
 using Communication.Desktop.Services.Api;
 using Communication.Desktop.Services.Navigation;
@@ -7,9 +9,33 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Communication.Desktop.ViewModels;
 
-public sealed partial class HomeViewModel(SessionService session, NavigationService navigation, ApiClient api) : ViewModelBase
+public sealed partial class HomeViewModel(SessionService session, NavigationService navigation, ApiClient api, bool isDevelopment = false) : ViewModelBase
 {
-    public string Greeting => $"Olá, {session.Current?.User.DisplayName}!";
+    public string DisplayName => isDevelopment ? "Perfil Dev" : session.Current?.User.DisplayName ?? "Usuário";
+    public string Initials => string.Concat(DisplayName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => char.ToUpperInvariant(part[0])));
+    public string ProfileDescription => isDevelopment ? "Perfil de desenvolvimento" : session.Current?.User.Email ?? "";
+    [ObservableProperty] private string panelTitle = "";
+    [ObservableProperty] private string panelDescription = "";
+    [ObservableProperty] private bool isPanelOpen;
+    [ObservableProperty] private bool isProfilePanel;
+
+    [RelayCommand]
+    private void OpenProfile() => OpenPanel("Perfil", $"{DisplayName}\n{ProfileDescription}", true);
+    [RelayCommand]
+    private void OpenSettings() => OpenPanel("Configurações", "As preferências do aplicativo estarão disponíveis aqui.");
+    [RelayCommand]
+    private void AddFriend() => OpenPanel("Adicionar amigo", "Em breve você poderá encontrar e adicionar seus amigos aqui.");
+    [RelayCommand]
+    private void ClosePanel() => IsPanelOpen = false;
+
+    private void OpenPanel(string title, string description, bool profile = false)
+    {
+        Message = "";
+        PanelTitle = title;
+        PanelDescription = description;
+        IsProfilePanel = profile;
+        IsPanelOpen = true;
+    }
     [ObservableProperty] private string message = "";
 
     [RelayCommand]
@@ -25,3 +51,4 @@ public sealed partial class HomeViewModel(SessionService session, NavigationServ
         catch (TaskCanceledException) { Message = "O servidor demorou para responder. Tente novamente."; }
     }
 }
+

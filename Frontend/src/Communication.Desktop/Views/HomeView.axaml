@@ -1,10 +1,35 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Communication.Desktop.ViewModels" x:DataType="vm:HomeViewModel"
              x:Class="Communication.Desktop.Views.HomeView">
-    <StackPanel MaxWidth="400" Margin="32" Spacing="20" HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock Text="{Binding Greeting}" Classes="heading" TextWrapping="Wrap" />
-        <TextBlock Text="Você está conectado ao Astra." />
-        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
-        <Button Content="Sair" Command="{Binding LogoutCommand}" Classes="auth-submit" />
-    </StackPanel>
+    <Grid RowDefinitions="Auto,*">
+        <Border Padding="24,16" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Astra" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button Classes="header-action" Command="{Binding AddFriendCommand}" ToolTip.Tip="Adicionar amigo" AutomationProperties.Name="Adicionar amigo">
+                        <PathIcon Width="20" Height="20" Data="M 8,2 A 4,4 0 1 1 8,10 A 4,4 0 1 1 8,2 M 1,21 L 1,18 C 1,12 15,12 15,18 L 15,21 Z M 19,5 L 19,8 L 16,8 L 16,10 L 19,10 L 19,13 L 21,13 L 21,10 L 24,10 L 24,8 L 21,8 L 21,5 Z" />
+                    </Button>
+                    <Button Classes="header-action" Command="{Binding OpenSettingsCommand}" ToolTip.Tip="Configurações" AutomationProperties.Name="Configurações">
+                        <PathIcon Width="20" Height="20" Data="M 9,1 L 15,1 L 16,5 L 19,7 L 23,7 L 25,12 L 22,15 L 21,18 L 22,22 L 17,25 L 14,22 L 10,22 L 7,25 L 2,22 L 3,18 L 2,15 L -1,12 L 1,7 L 5,7 L 8,5 Z M 12,8 A 5,5 0 1 0 12,18 A 5,5 0 1 0 12,8 Z" />
+                    </Button>
+                    <Button Classes="header-action avatar" Command="{Binding OpenProfileCommand}" ToolTip.Tip="{Binding DisplayName}" AutomationProperties.Name="Abrir perfil">
+                        <TextBlock Text="{Binding Initials}" FontWeight="SemiBold" FontSize="13" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Border Grid.Row="1" IsVisible="{Binding IsPanelOpen}" Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" CornerRadius="12"
+                Padding="24" Margin="24" MaxWidth="420" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+            <StackPanel Spacing="20">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding PanelTitle}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="✕" Command="{Binding ClosePanelCommand}" Classes="header-action" ToolTip.Tip="Fechar" AutomationProperties.Name="Fechar painel" />
+                </Grid>
+                <TextBlock Text="{Binding PanelDescription}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+                <Button Content="Sair" Command="{Binding LogoutCommand}" IsVisible="{Binding IsProfilePanel}" Classes="auth-submit" />
+            </StackPanel>
+        </Border>
+    </Grid>
 </UserControl>

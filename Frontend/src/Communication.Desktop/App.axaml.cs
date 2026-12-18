@@ -35,7 +35,12 @@ public partial class App : Application
             collection.AddSingleton<NavigationService>();
             collection.AddSingleton<SessionService>();
             collection.AddTransient<AuthViewModel>();
-            collection.AddSingleton<MainViewModel>();
+            collection.AddSingleton(provider => new MainViewModel(
+                provider.GetRequiredService<NavigationService>(),
+                provider.GetRequiredService<AuthViewModel>(),
+                provider.GetRequiredService<SessionService>(),
+                provider.GetRequiredService<ApiClient>(),
+                string.Equals(environment, "Development", StringComparison.OrdinalIgnoreCase)));
             collection.AddHttpClient<ApiClient>(client =>
             {
                 client.BaseAddress = baseUrl;
@@ -48,4 +53,5 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 }
+
 
