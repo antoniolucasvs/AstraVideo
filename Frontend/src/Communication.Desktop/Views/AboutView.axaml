@@ -1,0 +1,8 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Communication.Desktop.Views.AboutView">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460" Spacing="16">
+        <TextBlock Text="Sobre o Astra" Classes="heading" />
+        <TextBlock Text="Um aplicativo para pequenos grupos conversarem, estudarem e jogarem juntos." TextWrapping="Wrap" />
+        <TextBlock Text="Esta é a primeira versão da interface." Classes="muted" />
+    </StackPanel>
+</UserControl>

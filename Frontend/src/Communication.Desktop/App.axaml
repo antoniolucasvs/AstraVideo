@@ -1,0 +1,12 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Communication.Desktop.ViewModels" xmlns:views="using:Communication.Desktop.Views"
+             x:Class="Communication.Desktop.App" RequestedThemeVariant="Default">
+    <Application.DataTemplates>
+        <DataTemplate DataType="vm:WelcomeViewModel"><views:WelcomeView /></DataTemplate>
+        <DataTemplate DataType="vm:AboutViewModel"><views:AboutView /></DataTemplate>
+    </Application.DataTemplates>
+    <Application.Styles>
+        <Fluent2Theme />
+        <StyleInclude Source="/Styles/AppStyles.axaml" />
+    </Application.Styles>
+</Application>

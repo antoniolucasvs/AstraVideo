@@ -1,0 +1,8 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Communication.Desktop.Views.WelcomeView">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460" Spacing="16">
+        <TextBlock Text="Bem-vindo ao Astra" Classes="heading" TextWrapping="Wrap" />
+        <TextBlock Text="Converse, compartilhe ideias e reúna seus amigos em um só lugar." TextWrapping="Wrap" />
+        <TextBlock Text="Estamos preparando seu espaço. Em breve você poderá criar sua conta e entrar." Classes="muted" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>
