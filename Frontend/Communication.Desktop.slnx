@@ -1,9 +1,14 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Communication.Capture.Windows/Communication.Capture.Windows.csproj" />
+    <Project Path="src/Communication.Capture/Communication.Capture.csproj" />
     <Project Path="src/Communication.Desktop/Communication.Desktop.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Communication.Desktop.Tests/Communication.Desktop.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Communication.Capture.Probe/Communication.Capture.Probe.csproj" />
   </Folder>
   <Project Path="../Backend/src/Communication.Contracts/Communication.Contracts.csproj" />
 </Solution>

@@ -29,6 +29,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Backend\src\Communication.Contracts\Communication.Contracts.csproj" />
+    <ProjectReference Include="..\Communication.Capture\Communication.Capture.csproj" />
   </ItemGroup>
 </Project>
 
