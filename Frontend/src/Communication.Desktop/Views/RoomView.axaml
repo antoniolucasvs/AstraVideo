@@ -18,7 +18,27 @@
         </Border>
         <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="24" Margin="24,32" VerticalAlignment="Center">
-                <ItemsControl ItemsSource="{Binding Participants}" HorizontalAlignment="Center">
+                <StackPanel IsVisible="{Binding Screen.IsSharing}" Spacing="12">
+                    <TextBlock Text="Prévia local · não está sendo transmitida" Classes="muted" TextAlignment="Center" />
+                    <TextBlock Text="{Binding Screen.SourceName}" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <Border CornerRadius="12" BorderThickness="1" Padding="4" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                        <Image x:Name="CaptureImage" Source="{Binding Screen.Image}" Stretch="Uniform" MaxHeight="420" />
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Participants}" HorizontalAlignment="Center">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ParticipantViewModel">
+                                <Border Padding="12,8" Margin="4" CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{Binding Initials}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Name}" MaxWidth="140" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <ItemsControl IsVisible="{Binding !Screen.IsSharing}" ItemsSource="{Binding Participants}" HorizontalAlignment="Center">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><WrapPanel HorizontalAlignment="Center" /></ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
@@ -44,6 +64,7 @@
         </ScrollViewer>
         <Border Grid.Row="2" Padding="16" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
             <StackPanel Spacing="12">
+                <TextBlock Text="{Binding Screen.Status}" TextAlignment="Center" TextWrapping="Wrap" Classes="muted" />
                 <TextBlock Text="{Binding Message}" TextAlignment="Center" TextWrapping="Wrap" Classes="muted" />
                 <WrapPanel HorizontalAlignment="Center">
                     <Button Command="{Binding PreviewMicrophoneCommand}" ToolTip.Tip="Microfone indisponível na prévia" AutomationProperties.Name="Microfone indisponível" Classes="room-control">
@@ -60,7 +81,7 @@
                             </Canvas>
                         </Viewbox>
                     </Button>
-                    <Button Command="{Binding PreviewScreenCommand}" ToolTip.Tip="Compartilhar tela · indisponível na prévia" AutomationProperties.Name="Compartilhar tela" Classes="room-control">
+                    <Button Click="ToggleScreen" IsEnabled="{Binding !Screen.IsBusy}" Classes.sharing="{Binding Screen.IsSharing}" ToolTip.Tip="Iniciar ou parar a captura local" AutomationProperties.Name="Iniciar ou parar compartilhamento de tela" Classes="room-control">
                         <Viewbox Width="24" Height="24">
                             <Canvas Width="24" Height="24">
                                 <Path Data="M 3,3 L 21,3 A 1,1 0 0 1 22,4 L 22,16 A 1,1 0 0 1 21,17 L 3,17 A 1,1 0 0 1 2,16 L 2,4 A 1,1 0 0 1 3,3 Z M 12,17 L 12,21 M 8,21 L 16,21 M 12,13 L 12,7 M 9,10 L 12,7 L 15,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" />
@@ -75,5 +96,6 @@
         </Border>
     </Grid>
 </UserControl>
+
 
 

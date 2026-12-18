@@ -1,4 +1,5 @@
-﻿using Avalonia.Input.Platform;
+﻿using Communication.Desktop.Services.Capture;
+using Avalonia.Input.Platform;
 using System;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -8,7 +9,36 @@ namespace Communication.Desktop.Views;
 
 public partial class RoomView : UserControl
 {
-    public RoomView() => InitializeComponent();
+    private ScreenPreview? observed;
+    public RoomView()
+    {
+        InitializeComponent();
+        DataContextChanged += (_, _) =>
+        {
+            if (observed is not null) observed.FrameUpdated -= RefreshPreview;
+            observed = (DataContext as RoomViewModel)?.Screen;
+            if (observed is not null) observed.FrameUpdated += RefreshPreview;
+        };
+        DetachedFromVisualTree += async (_, _) =>
+        {
+            if (observed is not null)
+            {
+                observed.FrameUpdated -= RefreshPreview;
+                await observed.DisposeAsync();
+            }
+        };
+    }
+
+    private void RefreshPreview(object? sender, EventArgs args) => CaptureImage.InvalidateVisual();
+
+    private async void ToggleScreen(object? sender, RoutedEventArgs args)
+    {
+        if (DataContext is RoomViewModel room)
+        {
+            var handle = TopLevel.GetTopLevel(this)?.TryGetPlatformHandle()?.Handle ?? 0;
+            await room.PreviewScreenCommand.ExecuteAsync(handle);
+        }
+    }
 
     private async void CopyCode(object? sender, RoutedEventArgs args)
     {
@@ -26,5 +56,6 @@ public partial class RoomView : UserControl
         }
     }
 }
+
 
 

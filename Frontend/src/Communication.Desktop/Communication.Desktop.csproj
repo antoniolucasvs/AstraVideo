@@ -2,6 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition="'$(OS)' == 'Windows_NT'">net10.0-windows10.0.19041.0</TargetFramework>
     <Nullable>enable</Nullable>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -31,5 +32,9 @@
     <ProjectReference Include="..\..\..\Backend\src\Communication.Contracts\Communication.Contracts.csproj" />
     <ProjectReference Include="..\Communication.Capture\Communication.Capture.csproj" />
   </ItemGroup>
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
+    <ProjectReference Include="../Communication.Capture.Windows/Communication.Capture.Windows.csproj" />
+  </ItemGroup>
 </Project>
+
 

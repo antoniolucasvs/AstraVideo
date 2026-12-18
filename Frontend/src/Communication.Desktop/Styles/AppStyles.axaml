@@ -61,7 +61,12 @@
         <Setter Property="Background" Value="#A63740" />
         <Setter Property="Foreground" Value="White" />
     </Style>
+    <Style Selector="Button.room-control.sharing">
+        <Setter Property="Background" Value="#3D7359" />
+        <Setter Property="Foreground" Value="White" />
+    </Style>
 </Styles>
+
 
 
 

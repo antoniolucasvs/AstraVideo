@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Threading.Channels;
 using Windows.Graphics.Capture;
@@ -19,6 +20,7 @@ public sealed class WindowsScreenCaptureService : IScreenCaptureService
     private IDirect3DDevice? device;
     private Channel<CapturedFrame>? frames;
     private bool disposed;
+    private long lastFrameTicks;
     private volatile bool capturing;
     public bool IsSupported => GraphicsCaptureSession.IsSupported();
     public bool IsCapturing => capturing;
@@ -50,6 +52,7 @@ public sealed class WindowsScreenCaptureService : IScreenCaptureService
             session = pool.CreateCaptureSession(item);
             pool.FrameArrived += FrameArrived;
             item.Closed += SourceClosed;
+            lastFrameTicks = 0;
             capturing = true;
             session.StartCapture();
             return true;
@@ -80,13 +83,16 @@ public sealed class WindowsScreenCaptureService : IScreenCaptureService
             {
                 if (frame is null || frame.ContentSize.Width <= 0 || frame.ContentSize.Height <= 0) return;
                 size = frame.ContentSize;
+                var now = Stopwatch.GetTimestamp();
+                if (lastFrameTicks != 0 && Stopwatch.GetElapsedTime(lastFrameTicks, now).TotalSeconds < 1d / 30) return;
+                lastFrameTicks = now;
                 using var bitmap = await SoftwareBitmap.CreateCopyFromSurfaceAsync(frame.Surface, BitmapAlphaMode.Ignore);
                 var pixels = new byte[checked(bitmap.PixelWidth * bitmap.PixelHeight * 4)];
                 var buffer = new global::Windows.Storage.Streams.Buffer((uint)pixels.Length);
                 bitmap.CopyToBuffer(buffer);
                 using var reader = DataReader.FromBuffer(buffer);
                 reader.ReadBytes(pixels);
-                if (capturing) frames?.Writer.TryWrite(new(bitmap.PixelWidth, bitmap.PixelHeight, pixels, frame.SystemRelativeTime));
+                if (capturing) frames?.Writer.TryWrite(FrameScaler.Fit720p(new(bitmap.PixelWidth, bitmap.PixelHeight, pixels, frame.SystemRelativeTime)));
             }
             if (capturing && device is not null && (Source?.Width != size.Width || Source?.Height != size.Height))
             {
@@ -152,5 +158,6 @@ public sealed class WindowsScreenCaptureService : IScreenCaptureService
         finally { lifecycle.Release(); }
     }
 }
+
 
 

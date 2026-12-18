@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using Communication.Desktop.Services.Capture;
+using System.Linq;
 using System.Threading.Tasks;
 using Communication.Contracts.Responses;
 using Communication.Desktop.Services.Api;
@@ -14,6 +15,7 @@ public sealed record ParticipantViewModel(string Name, string Initials, bool IsS
 
 public sealed partial class RoomViewModel : ViewModelBase
 {
+    public ScreenPreview Screen { get; } = new();
     private readonly HomeViewModel home;
     private readonly NavigationService navigation;
     private readonly RoomResponse? room;
@@ -46,6 +48,7 @@ public sealed partial class RoomViewModel : ViewModelBase
         {
             if (room is not null && api is not null && session is not null)
                 await api.LeaveRoomAsync(room.Id, await session.GetAccessTokenAsync());
+            await Screen.DisposeAsync();
             navigation.NavigateTo(home);
         }
         catch (ApiException exception) { Message = exception.Message; }
@@ -56,6 +59,7 @@ public sealed partial class RoomViewModel : ViewModelBase
     [RelayCommand]
     private void PreviewCamera() => Message = "A câmera ainda não está disponível nesta prévia.";
     [RelayCommand]
-    private void PreviewScreen() => Message = "O compartilhamento de tela ainda não está disponível nesta prévia.";
+    private async Task PreviewScreenAsync(nint owner) => await Screen.ToggleAsync(owner);
 }
+
 
