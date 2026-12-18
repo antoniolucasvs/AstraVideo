@@ -1,3 +1,4 @@
+﻿using Communication.Server.Features.Rooms;
 using System.Text;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -55,7 +56,9 @@ public static class ServiceExtensions
             o.Password.RequireUppercase = false;
             o.Password.RequireNonAlphanumeric = false;
         }).AddEntityFrameworkStores<AppDbContext>();
+        services.AddScoped<RoomService>();
         services.AddScoped<AuthService>();
         return services;
     }
 }
+

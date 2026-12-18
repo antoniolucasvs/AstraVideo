@@ -9,6 +9,13 @@ public sealed class SessionService(ApiClient api)
 {
     public LoginResponse? Current { get; private set; }
     public void Start(LoginResponse session) => Current = session;
+    public async Task<string> GetAccessTokenAsync()
+    {
+        if (Current is null) throw new ApiException("Entre novamente para continuar.");
+        if (Current.ExpiresAt <= DateTimeOffset.UtcNow.AddSeconds(30))
+            Current = await api.RefreshAsync(Current.RefreshToken);
+        return Current.AccessToken;
+    }
     public async Task LogoutAsync()
     {
         if (Current is null) return;
@@ -18,3 +25,4 @@ public sealed class SessionService(ApiClient api)
         Current = null;
     }
 }
+

@@ -26,3 +26,6 @@ dotnet test Backend/Communication.slnx -c Release
 ```
 
 Para gerar migrations: restaure a ferramenta com `dotnet tool restore`, configure a chave e execute `dotnet ef migrations add Nome --project Backend/src/Communication.Server --output-dir Data/Migrations`.
+
+## Salas
+POST /api/rooms/ cria uma sala autenticada com código aleatório de 8 caracteres e o proprietário como primeiro membro. DELETE /api/rooms/{roomId}/members/me remove o membro autenticado; nesta etapa, a saída do proprietário encerra a sala. Entrada por código e presença ainda não estão implementadas. A migration AddRooms será aplicada no próximo início do backend; reinicie o processo para carregar os novos endpoints.

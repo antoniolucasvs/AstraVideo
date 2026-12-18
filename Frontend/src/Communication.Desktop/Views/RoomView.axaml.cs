@@ -18,7 +18,7 @@ public partial class RoomView : UserControl
             var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
             if (clipboard is null) { room.Message = "Não foi possível acessar a área de transferência."; return; }
             await clipboard.SetTextAsync(room.Code);
-            room.Message = "Código da prévia copiado!";
+            room.Message = "Código copiado!";
         }
         catch (Exception)
         {
@@ -26,4 +26,5 @@ public partial class RoomView : UserControl
         }
     }
 }
+
 

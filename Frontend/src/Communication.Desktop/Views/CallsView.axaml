@@ -1,7 +1,7 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Communication.Desktop.ViewModels" x:DataType="vm:CallsViewModel"
              x:Class="Communication.Desktop.Views.CallsView">
-    <StackPanel Spacing="24" MaxWidth="380" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+    <StackPanel IsEnabled="{Binding IsIdle}" Spacing="24" MaxWidth="380" HorizontalAlignment="Stretch" VerticalAlignment="Center">
         <StackPanel Spacing="8">
             <TextBlock Text="Vamos conversar?" Classes="heading" TextWrapping="Wrap" />
             <TextBlock Text="Crie um espaço para reunir seus amigos." Classes="muted" TextWrapping="Wrap" />
@@ -20,3 +20,4 @@
         <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Classes="muted" />
     </StackPanel>
 </UserControl>
+

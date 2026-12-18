@@ -46,6 +46,50 @@ namespace Communication.Server.Data.Migrations
                     b.ToTable("RefreshSessions");
                 });
 
+            modelBuilder.Entity("Communication.Server.Features.Rooms.Room", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ClosedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("OwnerId");
+
+                    b.ToTable("Rooms");
+                });
+
+            modelBuilder.Entity("Communication.Server.Features.Rooms.RoomMember", b =>
+                {
+                    b.Property<string>("RoomId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("RoomId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RoomMembers");
+                });
+
             modelBuilder.Entity("Communication.Server.Features.Users.User", b =>
                 {
                     b.Property<string>("Id")
@@ -185,6 +229,30 @@ namespace Communication.Server.Data.Migrations
 
             modelBuilder.Entity("Communication.Server.Features.Auth.RefreshSession", b =>
                 {
+                    b.HasOne("Communication.Server.Features.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Communication.Server.Features.Rooms.Room", b =>
+                {
+                    b.HasOne("Communication.Server.Features.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Communication.Server.Features.Rooms.RoomMember", b =>
+                {
+                    b.HasOne("Communication.Server.Features.Rooms.Room", null)
+                        .WithMany()
+                        .HasForeignKey("RoomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Communication.Server.Features.Users.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")

@@ -13,7 +13,7 @@
                     <TextBlock Text="{Binding Code}" FontWeight="SemiBold" VerticalAlignment="Center" LetterSpacing="2" />
                     <Button Content="Copiar código" Click="CopyCode" AutomationProperties.Name="Copiar código da prévia" />
                 </StackPanel>
-                <TextBlock Text="Sala de demonstração · este código não permite conexões reais" Classes="muted" FontSize="12" TextWrapping="Wrap" TextAlignment="Center" />
+                <TextBlock IsVisible="{Binding IsPreview}" Text="Sala de demonstração · este código não permite conexões reais" Classes="muted" FontSize="12" TextWrapping="Wrap" TextAlignment="Center" />
             </StackPanel>
         </Border>
         <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
@@ -75,4 +75,5 @@
         </Border>
     </Grid>
 </UserControl>
+
 

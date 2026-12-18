@@ -18,6 +18,21 @@ public sealed class ApiClient(HttpClient httpClient)
     public Task<LoginResponse> LoginAsync(LoginRequest request) => SendAsync<LoginResponse>("api/auth/login", request);
     public Task<LoginResponse> RefreshAsync(string token) => SendAsync<LoginResponse>("api/auth/refresh", new RefreshRequest(token));
 
+    public Task<RoomResponse> CreateRoomAsync(string accessToken) => SendAsync<RoomResponse>("api/rooms/", new { }, accessToken);
+    public async Task LeaveRoomAsync(string roomId, string accessToken)
+    {
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Delete, $"api/rooms/{Uri.EscapeDataString(roomId)}/members/me");
+            request.Headers.Authorization = new("Bearer", accessToken);
+            using var response = await httpClient.SendAsync(request);
+            if (response.IsSuccessStatusCode || response.StatusCode == HttpStatusCode.NotFound) return;
+            throw new ApiException("Não foi possível sair da sala. Tente novamente.");
+        }
+        catch (HttpRequestException) { throw new ApiException("Não foi possível conectar ao servidor."); }
+        catch (TaskCanceledException) { throw new ApiException("O servidor demorou para responder."); }
+    }
+
     public async Task LogoutAsync(LoginResponse session)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, "api/auth/logout");
@@ -27,11 +42,13 @@ public sealed class ApiClient(HttpClient httpClient)
         if (!response.IsSuccessStatusCode) throw new ApiException("Não foi possível encerrar a sessão no servidor. Tente novamente.");
     }
 
-    private async Task<T> SendAsync<T>(string path, object body)
+    private async Task<T> SendAsync<T>(string path, object body, string? accessToken = null)
     {
         try
         {
-            using var response = await httpClient.PostAsJsonAsync(path, body);
+            using var request = new HttpRequestMessage(HttpMethod.Post, path) { Content = JsonContent.Create(body) };
+            if (accessToken is not null) request.Headers.Authorization = new("Bearer", accessToken);
+            using var response = await httpClient.SendAsync(request);
             if (!response.IsSuccessStatusCode)
             {
                 if (response.StatusCode == HttpStatusCode.Unauthorized) throw new ApiException("E-mail ou senha inválidos, ou conta temporariamente bloqueada.");
@@ -51,3 +68,4 @@ public sealed class ApiClient(HttpClient httpClient)
         catch (JsonException) { throw new ApiException("Resposta inválida do servidor."); }
     }
 }
+

@@ -10,6 +10,33 @@ namespace Communication.Desktop.Tests;
 public sealed class AuthenticationTests
 {
     [Fact]
+    public async Task Create_room_uses_authenticated_api_and_leave_returns_home()
+    {
+        var user = new RegisterResponse("id", "Lucas", "test@example.com", DateTimeOffset.UtcNow);
+        var room = new RoomResponse("room-id", "ABCDEFGH", user.Id, 6, [new(user.Id, user.DisplayName)]);
+        var calls = 0;
+        var api = Client(request =>
+        {
+            Assert.Equal("Bearer", request.Headers.Authorization?.Scheme);
+            Assert.Equal("access", request.Headers.Authorization?.Parameter);
+            calls++;
+            return request.Method == HttpMethod.Delete ? new(HttpStatusCode.NoContent)
+                : new(HttpStatusCode.Created) { Content = JsonContent.Create(room) };
+        });
+        var session = new SessionService(api);
+        session.Start(new(user, "access", DateTimeOffset.UtcNow.AddMinutes(15), "refresh"));
+        var navigation = new NavigationService();
+        var home = new HomeViewModel(session, navigation, api);
+        await home.Calls.CreateCallCommand.ExecuteAsync(null);
+        var view = Assert.IsType<RoomViewModel>(navigation.CurrentViewModel);
+        Assert.False(view.IsPreview);
+        Assert.Equal(room.Code, view.Code);
+        Assert.True(Assert.Single(view.Participants).IsSelf);
+        await view.LeaveRoomCommand.ExecuteAsync(null);
+        Assert.Same(home, navigation.CurrentViewModel);
+        Assert.Equal(2, calls);
+    }
+    [Fact]
     public async Task Registration_returns_to_login_without_opening_a_session()
     {
         var user = new RegisterResponse("id", "Lucas", "test@example.com", DateTimeOffset.UtcNow);
@@ -91,3 +118,4 @@ public sealed class AuthenticationTests
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => Task.FromResult(respond(request));
     }
 }
+
