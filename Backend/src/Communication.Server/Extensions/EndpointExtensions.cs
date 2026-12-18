@@ -7,6 +7,7 @@ public static class EndpointExtensions
     public static IEndpointRouteBuilder MapServerEndpoints(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapAuthEndpoints();
+        endpoints.MapLoginEndpoints();
         return endpoints;
     }
 }

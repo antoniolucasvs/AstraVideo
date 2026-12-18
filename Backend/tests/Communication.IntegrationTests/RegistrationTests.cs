@@ -94,6 +94,7 @@ internal sealed class TestServer : WebApplicationFactory<Program>
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        builder.UseSetting("Auth:SigningKey", Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(48)));
         builder.ConfigureServices(services =>
         {
             services.AddDbContext<AppDbContext>(options => options.UseSqlite(connection));
@@ -106,4 +107,3 @@ internal sealed class TestServer : WebApplicationFactory<Program>
         if (disposing) connection.Dispose();
     }
 }
-
