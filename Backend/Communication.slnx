@@ -3,4 +3,7 @@
     <Project Path="src/Communication.Contracts/Communication.Contracts.csproj" />
     <Project Path="src/Communication.Server/Communication.Server.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Communication.IntegrationTests/Communication.IntegrationTests.csproj" />
+  </Folder>
 </Solution>
