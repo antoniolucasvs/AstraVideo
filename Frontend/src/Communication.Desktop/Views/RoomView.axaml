@@ -46,12 +46,33 @@
             <StackPanel Spacing="12">
                 <TextBlock Text="{Binding Message}" TextAlignment="Center" TextWrapping="Wrap" Classes="muted" />
                 <WrapPanel HorizontalAlignment="Center">
-                    <Button Content="Microfone" Command="{Binding PreviewMicrophoneCommand}" ToolTip.Tip="Microfone indisponível na prévia" Classes="room-control" />
-                    <Button Content="Câmera desligada" Command="{Binding PreviewCameraCommand}" ToolTip.Tip="Câmera indisponível na prévia" Classes="room-control" />
-                    <Button Content="Compartilhar tela" Command="{Binding PreviewScreenCommand}" ToolTip.Tip="Compartilhamento indisponível na prévia" Classes="room-control" />
-                    <Button Content="Sair da sala" Command="{Binding LeaveRoomCommand}" Classes="room-control leave-room" />
+                    <Button Command="{Binding PreviewMicrophoneCommand}" ToolTip.Tip="Microfone indisponível na prévia" AutomationProperties.Name="Microfone indisponível" Classes="room-control">
+                        <Viewbox Width="24" Height="24">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="M 9,9 L 9,5 A 3,3 0 0 1 15,5 L 15,12 M 5,10 L 5,12 A 7,7 0 0 0 17,17 M 19,10 L 19,12 M 12,19 L 12,22 M 8,22 L 16,22 M 3,3 L 21,21" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeLineCap="Round" />
+                            </Canvas>
+                        </Viewbox>
+                    </Button>
+                    <Button Command="{Binding PreviewCameraCommand}" ToolTip.Tip="Câmera desligada · indisponível na prévia" AutomationProperties.Name="Câmera desligada" Classes="room-control">
+                        <Viewbox Width="24" Height="24">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="M 8,5 L 15,5 A 2,2 0 0 1 17,7 L 17,10 L 22,7 L 22,17 L 17,14 M 17,17 A 2,2 0 0 1 15,19 L 4,19 A 2,2 0 0 1 2,17 L 2,7 A 2,2 0 0 1 4,5 M 2,2 L 22,22" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" />
+                            </Canvas>
+                        </Viewbox>
+                    </Button>
+                    <Button Command="{Binding PreviewScreenCommand}" ToolTip.Tip="Compartilhar tela · indisponível na prévia" AutomationProperties.Name="Compartilhar tela" Classes="room-control">
+                        <Viewbox Width="24" Height="24">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="M 3,3 L 21,3 A 1,1 0 0 1 22,4 L 22,16 A 1,1 0 0 1 21,17 L 3,17 A 1,1 0 0 1 2,16 L 2,4 A 1,1 0 0 1 3,3 Z M 12,17 L 12,21 M 8,21 L 16,21 M 12,13 L 12,7 M 9,10 L 12,7 L 15,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" />
+                            </Canvas>
+                        </Viewbox>
+                    </Button>
+                    <Button Command="{Binding LeaveRoomCommand}" ToolTip.Tip="Sair da sala" AutomationProperties.Name="Sair da sala" Classes="room-control leave-room">
+                        <PathIcon Width="24" Height="24" Data="M 2,9 Q 12,0 22,9 L 22,14 Q 22,15 21,15 L 17,15 Q 16,15 16,14 L 16,11 Q 12,9 8,11 L 8,14 Q 8,15 7,15 L 3,15 Q 2,15 2,14 Z" />
+                    </Button>
                 </WrapPanel>
             </StackPanel>
         </Border>
     </Grid>
 </UserControl>
+
