@@ -10,11 +10,11 @@ public sealed partial class MainViewModel : ViewModelBase
     public MainViewModel(NavigationService navigation)
     {
         Navigation = navigation;
-        ShowWelcome();
+        ShowAuth();
     }
 
     [RelayCommand]
-    private void ShowWelcome() => Navigation.NavigateTo(new WelcomeViewModel());
+    private void ShowAuth() => Navigation.NavigateTo(new AuthViewModel());
 
     [RelayCommand]
     private void ShowAbout() => Navigation.NavigateTo(new AboutViewModel());

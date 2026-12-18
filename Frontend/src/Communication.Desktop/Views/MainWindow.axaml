@@ -1,20 +1,8 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Communication.Desktop.ViewModels"
         x:Class="Communication.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="Astra" Width="1000" Height="680" MinWidth="640" MinHeight="480">
-    <Grid RowDefinitions="Auto,*" Margin="32">
-        <Grid ColumnDefinitions="*,Auto">
-            <StackPanel Spacing="4">
-                <TextBlock Text="Astra" Classes="heading" />
-                <TextBlock Text="Um espaço para estar perto." Classes="muted" />
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                <Button Content="Início" Command="{Binding ShowWelcomeCommand}" />
-                <Button Content="Sobre" Command="{Binding ShowAboutCommand}" />
-            </StackPanel>
-        </Grid>
-        <ContentControl Grid.Row="1" Margin="0,32,0,0" Content="{Binding Navigation.CurrentViewModel}" />
-    </Grid>
+        Title="Astra" Width="1000" Height="720" MinWidth="480" MinHeight="480">
+    <ContentControl Content="{Binding Navigation.CurrentViewModel}" />
 </Window>

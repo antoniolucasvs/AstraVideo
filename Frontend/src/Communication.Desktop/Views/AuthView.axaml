@@ -1,0 +1,49 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Communication.Desktop.ViewModels"
+             x:Class="Communication.Desktop.Views.AuthView"
+             x:DataType="vm:AuthViewModel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Border MaxWidth="400" Margin="32" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+            <StackPanel Spacing="32">
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <TextBlock Text="Astra" FontSize="36" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    <TextBlock Text="Um espaço para estar perto." Classes="muted" HorizontalAlignment="Center" />
+                </StackPanel>
+                <TabControl Classes="auth-tabs" SelectedIndex="{Binding SelectedTab, Mode=TwoWay}">
+                    <TabItem Header="Entrar">
+                        <StackPanel Spacing="20" Margin="0,24,0,0">
+                            <StackPanel Spacing="8">
+                                <Label Content="E-mail" Target="{Binding #LoginEmail}" Classes="auth-label" />
+                                <TextBox x:Name="LoginEmail" Text="{Binding LoginEmail, Mode=TwoWay}" PlaceholderText="voce@exemplo.com" Classes="auth-input" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <Label Content="Senha" Target="{Binding #LoginPassword}" Classes="auth-label" />
+                                <TextBox x:Name="LoginPassword" Text="{Binding LoginPassword, Mode=TwoWay}" PasswordChar="●" PlaceholderText="Sua senha" Classes="auth-input" />
+                            </StackPanel>
+                            <Button Content="Entrar" Classes="auth-submit" IsEnabled="False" ToolTip.Tip="Disponível em breve" />
+                        </StackPanel>
+                    </TabItem>
+                    <TabItem Header="Criar conta">
+                        <StackPanel Spacing="20" Margin="0,24,0,0">
+                            <StackPanel Spacing="8">
+                                <Label Content="Nome de exibição" Target="{Binding #DisplayName}" Classes="auth-label" />
+                                <TextBox x:Name="DisplayName" Text="{Binding DisplayName, Mode=TwoWay}" MaxLength="40" PlaceholderText="Como quer ser chamado?" Classes="auth-input" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <Label Content="E-mail" Target="{Binding #RegistrationEmail}" Classes="auth-label" />
+                                <TextBox x:Name="RegistrationEmail" Text="{Binding RegistrationEmail, Mode=TwoWay}" MaxLength="254" PlaceholderText="voce@exemplo.com" Classes="auth-input" />
+                            </StackPanel>
+                            <StackPanel Spacing="8">
+                                <Label Content="Senha" Target="{Binding #RegistrationPassword}" Classes="auth-label" />
+                                <TextBox x:Name="RegistrationPassword" Text="{Binding RegistrationPassword, Mode=TwoWay}" MaxLength="128" PasswordChar="●" PlaceholderText="Pelo menos 12 caracteres" Classes="auth-input" />
+                            </StackPanel>
+                            <Button Content="Criar conta" Classes="auth-submit" IsEnabled="False" ToolTip.Tip="Disponível em breve" />
+                        </StackPanel>
+                    </TabItem>
+                </TabControl>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>
+
